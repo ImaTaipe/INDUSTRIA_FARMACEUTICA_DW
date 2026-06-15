@@ -1,0 +1,3378 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/28/2026 6:40:03 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="IMA"
+  DTS:CreatorName="IMA\taipe"
+  DTS:DTSID="{8E62B613-D2DA-4075-A7C9-173FF14940F1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="23"
+  DTS:VersionGUID="{C696D68F-0668-44CE-8A99-A8BA392DDB80}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{24157000-F96E-4DE3-A7E5-4F7BC93E1D8E}"
+      DTS:ObjectName="Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Ima\MSSQLSERVER2025;User ID=sa;Initial Catalog=INDUSTRIA_FARMACEUTICA_DW;Provider=MSOLEDBSQL19.1;Trust Server Certificate=True;Application Name=SSIS-Package-{24157000-F96E-4DE3-A7E5-4F7BC93E1D8E}Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAnZxkEhao80GKEUKI09q12gAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAA9tnwdsDLXjQtFyGFOzttRA/Avn9XgK+ng9Ylh4dKznQAAAAAOgAAAAAIAACAAAAD4ONn6GVf+zphfE9wAlZdrpFoSLkJ15BkKvWzuM7a/kyAAAAB0m8Yqz9nyXACbEjm1JIz22RrY2UH3vtWh6E6DuEyYPUAAAACy52kDkTZGuNIF0MA8zY8aKGq38IL0aMyWI0gN3Vc//0/n4nldolqIh7cx+RiSWs2i2fuHXO29TrMsjAOm/jax</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1A32B66D-DBE1-4808-A863-1433F004C5D0}"
+      DTS:ObjectName="Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=Ima\MSSQLSERVER2025;User ID=sa;Initial Catalog=INDUSTRIA_PAIS;Provider=MSOLEDBSQL19.1;Trust Server Certificate=True;Application Name=SSIS-Package-{1A32B66D-DBE1-4808-A863-1433F004C5D0}Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAnZxkEhao80GKEUKI09q12gAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAABlXfM5IS99PZC1vp7LFUgWhu7otsSCyZQXF96E3txxmgAAAAAOgAAAAAIAACAAAACYp/j6dJeCjWPcldGjjB5r0UsgcULyDKsYSCKl0aWJcCAAAADqDj1rXWseEDkHe2aIsAtu/xTRs6X8ziYd+9HgD8y+P0AAAADCIfFLD6/1D1QK6VfvdksLqN0Fwj0aWxym9sSjprK7K8VR4Je0DoS2clEB8Ozj27lYBVwra/FZDyizzESYPnNZ</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Dimension clientes"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{6753B11E-B97F-4DDE-8AA9-2D05B4307514}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dimension clientes"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dimension clientes\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input].Columns[ID_CLIEN]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="ID_CLIEN"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[ID_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input].Columns[TIPO_DOC_IDENTIDAD]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TIPO_DOC_IDENTIDAD"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[TIPO_DOC_IDENTIDAD]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input].Columns[DOC_IDENTIDAD]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DOC_IDENTIDAD"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[DOC_IDENTIDAD]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input].Columns[CONT_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CONT_CLIEN"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[CONT_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input].Columns[R_SOCIAL_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="R_SOCIAL_CLIEN"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[R_SOCIAL_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input].Columns[DIR_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DIR_CLIEN"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[DIR_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input].Columns[MAIL_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="MAIL_CLIEN"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[MAIL_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input].Columns[TELF_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="9"
+                      cachedName="TELF_CLIEN"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[TELF_CLIEN]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_CLIEN]"
+                      name="Copy of ID_CLIEN"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[ID_CLIEN]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TIPO_DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TIPO_DOC_IDENTIDAD]"
+                      name="Copy of TIPO_DOC_IDENTIDAD"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[TIPO_DOC_IDENTIDAD]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DOC_IDENTIDAD]"
+                      name="Copy of DOC_IDENTIDAD"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[DOC_IDENTIDAD]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of CONT_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of CONT_CLIEN]"
+                      name="Copy of CONT_CLIEN"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[CONT_CLIEN]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of R_SOCIAL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of R_SOCIAL_CLIEN]"
+                      name="Copy of R_SOCIAL_CLIEN"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[R_SOCIAL_CLIEN]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DIR_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DIR_CLIEN]"
+                      name="Copy of DIR_CLIEN"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[DIR_CLIEN]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of MAIL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of MAIL_CLIEN]"
+                      name="Copy of MAIL_CLIEN"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[MAIL_CLIEN]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TELF_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="9"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TELF_CLIEN]"
+                      name="Copy of TELF_CLIEN"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[TELF_CLIEN]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dimension clientes\Destino Clientes"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destino Clientes"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dim_clientes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dimension clientes\Destino Clientes.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].Columns[Copy of TIPO_DOC_IDENTIDAD]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of TIPO_DOC_IDENTIDAD"
+                      externalMetadataColumnId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[TIPO_DOC_IDENTIDAD]"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TIPO_DOC_IDENTIDAD]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].Columns[Copy of ID_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Copy of ID_CLIEN"
+                      externalMetadataColumnId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[ID_CLIEN]"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].Columns[Copy of DOC_IDENTIDAD]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of DOC_IDENTIDAD"
+                      externalMetadataColumnId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[DOC_IDENTIDAD]"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DOC_IDENTIDAD]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].Columns[Copy of CONT_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of CONT_CLIEN"
+                      externalMetadataColumnId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[CONT_CLIEN]"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of CONT_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].Columns[Copy of R_SOCIAL_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of R_SOCIAL_CLIEN"
+                      externalMetadataColumnId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[R_SOCIAL_CLIEN]"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of R_SOCIAL_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].Columns[Copy of DIR_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of DIR_CLIEN"
+                      externalMetadataColumnId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[DIR_CLIEN]"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DIR_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].Columns[Copy of MAIL_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of MAIL_CLIEN"
+                      externalMetadataColumnId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[MAIL_CLIEN]"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of MAIL_CLIEN]" />
+                    <inputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].Columns[Copy of TELF_CLIEN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="9"
+                      cachedName="Copy of TELF_CLIEN"
+                      externalMetadataColumnId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[TELF_CLIEN]"
+                      lineageId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TELF_CLIEN]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[ID_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="ID_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[TIPO_DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TIPO_DOC_IDENTIDAD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DOC_IDENTIDAD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[CONT_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CONT_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[R_SOCIAL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="R_SOCIAL_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[DIR_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DIR_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[MAIL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MAIL_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input].ExternalColumns[TELF_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      name="TELF_CLIEN" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dimension clientes\Destino Clientes.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension clientes\Destino Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Destino Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension clientes\Destino Clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dimension clientes\Origen Clientes"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Origen Clientes"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    ID_CLIEN,
+    TIPO_DOC_IDENTIDAD,
+    DOC_IDENTIDAD,
+    CONT_CLIEN,
+    R_SOCIAL_CLIEN,
+    DIR_CLIEN,
+    MAIL_CLIEN,
+    TELF_CLIEN
+FROM CLIENTE;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dimension clientes\Origen Clientes.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[ID_CLIEN]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[ID_CLIEN]"
+                      length="10"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[ID_CLIEN]"
+                      name="ID_CLIEN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[TIPO_DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[TIPO_DOC_IDENTIDAD]"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[TIPO_DOC_IDENTIDAD]"
+                      name="TIPO_DOC_IDENTIDAD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[DOC_IDENTIDAD]"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[DOC_IDENTIDAD]"
+                      name="DOC_IDENTIDAD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[CONT_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[CONT_CLIEN]"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[CONT_CLIEN]"
+                      name="CONT_CLIEN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[R_SOCIAL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[R_SOCIAL_CLIEN]"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[R_SOCIAL_CLIEN]"
+                      name="R_SOCIAL_CLIEN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[DIR_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[DIR_CLIEN]"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[DIR_CLIEN]"
+                      name="DIR_CLIEN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[MAIL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[MAIL_CLIEN]"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[MAIL_CLIEN]"
+                      name="MAIL_CLIEN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[TELF_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[TELF_CLIEN]"
+                      length="9"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].Columns[TELF_CLIEN]"
+                      name="TELF_CLIEN"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[ID_CLIEN]"
+                      dataType="wstr"
+                      length="10"
+                      name="ID_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[TIPO_DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TIPO_DOC_IDENTIDAD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DOC_IDENTIDAD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[CONT_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CONT_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[R_SOCIAL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="R_SOCIAL_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[DIR_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DIR_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[MAIL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MAIL_CLIEN" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output].ExternalColumns[TELF_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      name="TELF_CLIEN" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[ID_CLIEN]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[ID_CLIEN]"
+                      name="ID_CLIEN" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[TIPO_DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[TIPO_DOC_IDENTIDAD]"
+                      name="TIPO_DOC_IDENTIDAD" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[DOC_IDENTIDAD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[DOC_IDENTIDAD]"
+                      name="DOC_IDENTIDAD" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[CONT_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[CONT_CLIEN]"
+                      name="CONT_CLIEN" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[R_SOCIAL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[R_SOCIAL_CLIEN]"
+                      name="R_SOCIAL_CLIEN" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[DIR_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[DIR_CLIEN]"
+                      name="DIR_CLIEN" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[MAIL_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[MAIL_CLIEN]"
+                      name="MAIL_CLIEN" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[TELF_CLIEN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[TELF_CLIEN]"
+                      name="TELF_CLIEN" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dimension clientes.Paths[Data Conversion Output]"
+              endId="Package\Dimension clientes\Destino Clientes.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Dimension clientes\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Dimension clientes.Paths[OLE DB Source Output]"
+              endId="Package\Dimension clientes\Data Conversion.Inputs[Data Conversion Input]"
+              name="OLE DB Source Output"
+              startId="Package\Dimension clientes\Origen Clientes.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dimension colaborador"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{BF980109-AB31-4340-8B37-6637C3F2BD2B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dimension colaborador"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dimension colaborador\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input].Columns[ID_COLAB]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="ID_COLAB"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[ID_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input].Columns[NOM_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="NOM_COLAB"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[NOM_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input].Columns[APE_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="APE_COLAB"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[APE_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input].Columns[ESTADO_CIVIL_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ESTADO_CIVIL_COLAB"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[ESTADO_CIVIL_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input].Columns[MAIL_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="MAIL_COLAB"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[MAIL_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input].Columns[TELF_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="9"
+                      cachedName="TELF_COLAB"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[TELF_COLAB]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_COLAB]"
+                      name="Copy of ID_COLAB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[ID_COLAB]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of NOM_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of NOM_COLAB]"
+                      name="Copy of NOM_COLAB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[NOM_COLAB]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of APE_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of APE_COLAB]"
+                      name="Copy of APE_COLAB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[APE_COLAB]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ESTADO_CIVIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ESTADO_CIVIL_COLAB]"
+                      name="Copy of ESTADO_CIVIL_COLAB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[ESTADO_CIVIL_COLAB]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of MAIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of MAIL_COLAB]"
+                      name="Copy of MAIL_COLAB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[MAIL_COLAB]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TELF_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="9"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TELF_COLAB]"
+                      name="Copy of TELF_COLAB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[TELF_COLAB]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dimension colaborador\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dim_colaboradores]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dimension colaborador\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of ID_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Copy of ID_COLAB"
+                      externalMetadataColumnId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ID_COLAB]"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of NOM_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of NOM_COLAB"
+                      externalMetadataColumnId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NOM_COLAB]"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of NOM_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of APE_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of APE_COLAB"
+                      externalMetadataColumnId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[APE_COLAB]"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of APE_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of ESTADO_CIVIL_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of ESTADO_CIVIL_COLAB"
+                      externalMetadataColumnId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ESTADO_CIVIL_COLAB]"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ESTADO_CIVIL_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of MAIL_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of MAIL_COLAB"
+                      externalMetadataColumnId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MAIL_COLAB]"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of MAIL_COLAB]" />
+                    <inputColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of TELF_COLAB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="9"
+                      cachedName="Copy of TELF_COLAB"
+                      externalMetadataColumnId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TELF_COLAB]"
+                      lineageId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TELF_COLAB]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ID_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="ID_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NOM_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="NOM_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[APE_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="APE_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ESTADO_CIVIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ESTADO_CIVIL_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MAIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MAIL_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TELF_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      name="TELF_COLAB" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dimension colaborador\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension colaborador\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension colaborador\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dimension colaborador\Origen Destino"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Origen Destino"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    ID_COLAB,
+    NOM_COLAB,
+    APE_COLAB,
+    ESTADO_CIVIL_COLAB,
+    MAIL_COLAB,
+    TELF_COLAB
+FROM COLABORADOR;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dimension colaborador\Origen Destino.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[ID_COLAB]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[ID_COLAB]"
+                      length="10"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[ID_COLAB]"
+                      name="ID_COLAB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[NOM_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[NOM_COLAB]"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[NOM_COLAB]"
+                      name="NOM_COLAB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[APE_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[APE_COLAB]"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[APE_COLAB]"
+                      name="APE_COLAB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[ESTADO_CIVIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[ESTADO_CIVIL_COLAB]"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[ESTADO_CIVIL_COLAB]"
+                      name="ESTADO_CIVIL_COLAB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[MAIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[MAIL_COLAB]"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[MAIL_COLAB]"
+                      name="MAIL_COLAB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[TELF_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[TELF_COLAB]"
+                      length="9"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].Columns[TELF_COLAB]"
+                      name="TELF_COLAB"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[ID_COLAB]"
+                      dataType="wstr"
+                      length="10"
+                      name="ID_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[NOM_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="NOM_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[APE_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="APE_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[ESTADO_CIVIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ESTADO_CIVIL_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[MAIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MAIL_COLAB" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output].ExternalColumns[TELF_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      name="TELF_COLAB" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[ID_COLAB]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[ID_COLAB]"
+                      name="ID_COLAB" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[NOM_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[NOM_COLAB]"
+                      name="NOM_COLAB" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[APE_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[APE_COLAB]"
+                      name="APE_COLAB" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[ESTADO_CIVIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[ESTADO_CIVIL_COLAB]"
+                      name="ESTADO_CIVIL_COLAB" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[MAIL_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[MAIL_COLAB]"
+                      name="MAIL_COLAB" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[TELF_COLAB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[TELF_COLAB]"
+                      name="TELF_COLAB" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dimension colaborador.Paths[Data Conversion Output]"
+              endId="Package\Dimension colaborador\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Dimension colaborador\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Dimension colaborador.Paths[OLE DB Source Output]"
+              endId="Package\Dimension colaborador\Data Conversion.Inputs[Data Conversion Input]"
+              name="OLE DB Source Output"
+              startId="Package\Dimension colaborador\Origen Destino.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dimension productos"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E068A776-A7CD-4AF4-BC92-42AF0E7A0FA3}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dimension productos"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dimension productos\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Dimension productos\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dimension productos\Data Conversion.Inputs[Data Conversion Input].Columns[ID_PROD]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="ID_PROD"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[ID_PROD]" />
+                    <inputColumn
+                      refId="Package\Dimension productos\Data Conversion.Inputs[Data Conversion Input].Columns[DESC_PROD]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DESC_PROD"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[DESC_PROD]" />
+                    <inputColumn
+                      refId="Package\Dimension productos\Data Conversion.Inputs[Data Conversion Input].Columns[TIPO_PROD]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TIPO_PROD"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[TIPO_PROD]" />
+                    <inputColumn
+                      refId="Package\Dimension productos\Data Conversion.Inputs[Data Conversion Input].Columns[COSTO_PROD]"
+                      cachedDataType="cy"
+                      cachedName="COSTO_PROD"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[COSTO_PROD]" />
+                    <inputColumn
+                      refId="Package\Dimension productos\Data Conversion.Inputs[Data Conversion Input].Columns[CANT_PROD]"
+                      cachedDataType="i4"
+                      cachedName="CANT_PROD"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[CANT_PROD]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Dimension productos\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_PROD]"
+                      name="Copy of ID_PROD"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[ID_PROD]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DESC_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DESC_PROD]"
+                      name="Copy of DESC_PROD"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[DESC_PROD]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TIPO_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TIPO_PROD]"
+                      name="Copy of TIPO_PROD"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[TIPO_PROD]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of COSTO_PROD]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of COSTO_PROD]"
+                      name="Copy of COSTO_PROD"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[COSTO_PROD]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of CANT_PROD]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of CANT_PROD]"
+                      name="Copy of CANT_PROD"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[CANT_PROD]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Dimension productos\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dimension productos\Destino productos"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destino productos"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dim_productos]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dimension productos\Destino productos.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].Columns[Copy of CANT_PROD]"
+                      cachedDataType="i4"
+                      cachedName="Copy of CANT_PROD"
+                      externalMetadataColumnId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[CANT_PROD]"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of CANT_PROD]" />
+                    <inputColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].Columns[Copy of COSTO_PROD]"
+                      cachedDataType="cy"
+                      cachedName="Copy of COSTO_PROD"
+                      externalMetadataColumnId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[COSTO_PROD]"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of COSTO_PROD]" />
+                    <inputColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].Columns[Copy of TIPO_PROD]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of TIPO_PROD"
+                      externalMetadataColumnId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[TIPO_PROD]"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of TIPO_PROD]" />
+                    <inputColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].Columns[Copy of DESC_PROD]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copy of DESC_PROD"
+                      externalMetadataColumnId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[DESC_PROD]"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of DESC_PROD]" />
+                    <inputColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].Columns[Copy of ID_PROD]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Copy of ID_PROD"
+                      externalMetadataColumnId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[ID_PROD]"
+                      lineageId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ID_PROD]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[ID_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="ID_PROD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[DESC_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DESC_PROD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[TIPO_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TIPO_PROD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[COSTO_PROD]"
+                      dataType="cy"
+                      name="COSTO_PROD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input].ExternalColumns[CANT_PROD]"
+                      dataType="i4"
+                      name="CANT_PROD" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dimension productos\Destino productos.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension productos\Destino productos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension productos\Destino productos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Destino productos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension productos\Destino productos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dimension productos\Origen productos"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Origen productos"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    ID_PROD,
+    DESC_PROD,
+    TIPO_PROD,
+    COSTO_PROD,
+CANT_PROD
+FROM PRODUCTO;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dimension productos\Origen productos.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[ID_PROD]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[ID_PROD]"
+                      length="10"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[ID_PROD]"
+                      name="ID_PROD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[DESC_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[DESC_PROD]"
+                      length="50"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[DESC_PROD]"
+                      name="DESC_PROD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[TIPO_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[TIPO_PROD]"
+                      length="50"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[TIPO_PROD]"
+                      name="TIPO_PROD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[COSTO_PROD]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[COSTO_PROD]"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[COSTO_PROD]"
+                      name="COSTO_PROD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[CANT_PROD]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[CANT_PROD]"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].Columns[CANT_PROD]"
+                      name="CANT_PROD"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[ID_PROD]"
+                      dataType="wstr"
+                      length="10"
+                      name="ID_PROD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[DESC_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DESC_PROD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[TIPO_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TIPO_PROD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[COSTO_PROD]"
+                      dataType="cy"
+                      name="COSTO_PROD" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output].ExternalColumns[CANT_PROD]"
+                      dataType="i4"
+                      name="CANT_PROD" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[ID_PROD]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[ID_PROD]"
+                      name="ID_PROD" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[DESC_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[DESC_PROD]"
+                      name="DESC_PROD" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[TIPO_PROD]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[TIPO_PROD]"
+                      name="TIPO_PROD" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[COSTO_PROD]"
+                      dataType="cy"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[COSTO_PROD]"
+                      name="COSTO_PROD" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[CANT_PROD]"
+                      dataType="i4"
+                      lineageId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Error Output].Columns[CANT_PROD]"
+                      name="CANT_PROD" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dimension productos.Paths[Data Conversion Output]"
+              endId="Package\Dimension productos\Destino productos.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Dimension productos\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Dimension productos.Paths[OLE DB Source Output]"
+              endId="Package\Dimension productos\Data Conversion.Inputs[Data Conversion Input]"
+              name="OLE DB Source Output"
+              startId="Package\Dimension productos\Origen productos.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dimension tiempos"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{1731D268-73A9-459B-92A1-955BD40D6A6F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dimension tiempos"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dimension tiempos\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input].Columns[Fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="Fecha"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Fecha]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input].Columns[Anio]"
+                      cachedDataType="i4"
+                      cachedName="Anio"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Anio]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input].Columns[Mes]"
+                      cachedDataType="i4"
+                      cachedName="Mes"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Mes]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input].Columns[NombreMes]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="NombreMes"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[NombreMes]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input].Columns[Dia]"
+                      cachedDataType="i4"
+                      cachedName="Dia"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Dia]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input].Columns[Trimestre]"
+                      cachedDataType="i4"
+                      cachedName="Trimestre"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Trimestre]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Fecha]"
+                      name="Copy of Fecha"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Fecha]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Anio]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Anio]"
+                      name="Copy of Anio"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Anio]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Mes]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Mes]"
+                      name="Copy of Mes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Mes]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of NombreMes]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="30"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of NombreMes]"
+                      name="Copy of NombreMes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[NombreMes]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Dia]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Dia]"
+                      name="Copy of Dia"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Dia]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Trimestre]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Trimestre]"
+                      name="Copy of Trimestre"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Trimestre]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dimension tiempos\Destino tiempos"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destino tiempos"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[dim_tiempos]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dimension tiempos\Destino tiempos.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_FARMACEUTICA_DW.sa]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].Columns[Copy of Trimestre]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Trimestre"
+                      externalMetadataColumnId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Trimestre]"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Trimestre]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].Columns[Copy of Dia]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Dia"
+                      externalMetadataColumnId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Dia]"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Dia]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].Columns[Copy of NombreMes]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="Copy of NombreMes"
+                      externalMetadataColumnId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[NombreMes]"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of NombreMes]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].Columns[Copy of Mes]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Mes"
+                      externalMetadataColumnId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Mes]"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Mes]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].Columns[Copy of Anio]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Anio"
+                      externalMetadataColumnId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Anio]"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Anio]" />
+                    <inputColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].Columns[Copy of Fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="Copy of Fecha"
+                      externalMetadataColumnId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Fecha]"
+                      lineageId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Fecha]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Anio]"
+                      dataType="i4"
+                      name="Anio" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Mes]"
+                      dataType="i4"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[NombreMes]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="NombreMes" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Dia]"
+                      dataType="i4"
+                      name="Dia" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[Trimestre]"
+                      dataType="i4"
+                      name="Trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input].ExternalColumns[idTiempo]"
+                      dataType="i4"
+                      name="idTiempo" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dimension tiempos\Destino tiempos.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Destino tiempos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Destino tiempos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Destino tiempos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dimension tiempos\Origen tiempos"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Origen tiempos"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT
+    FEC_FACT_VENT AS Fecha,
+    YEAR(FEC_FACT_VENT) AS Anio,
+    MONTH(FEC_FACT_VENT) AS Mes,
+    DATENAME(MONTH,FEC_FACT_VENT) AS NombreMes,
+    DAY(FEC_FACT_VENT) AS Dia,
+    DATEPART(QUARTER,FEC_FACT_VENT) AS Trimestre
+FROM FACTURA_VENTA;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dimension tiempos\Origen tiempos.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[Ima\MSSQLSERVER2025.INDUSTRIA_PAIS.sa]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Fecha]"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Fecha]"
+                      name="Fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Anio]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Anio]"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Anio]"
+                      name="Anio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Mes]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Mes]"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Mes]"
+                      name="Mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[NombreMes]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[NombreMes]"
+                      length="30"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[NombreMes]"
+                      name="NombreMes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Dia]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Dia]"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Dia]"
+                      name="Dia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Trimestre]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Trimestre]"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].Columns[Trimestre]"
+                      name="Trimestre"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Anio]"
+                      dataType="i4"
+                      name="Anio" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Mes]"
+                      dataType="i4"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[NombreMes]"
+                      dataType="wstr"
+                      length="30"
+                      name="NombreMes" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Dia]"
+                      dataType="i4"
+                      name="Dia" />
+                    <externalMetadataColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output].ExternalColumns[Trimestre]"
+                      dataType="i4"
+                      name="Trimestre" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Fecha]"
+                      name="Fecha" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Anio]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Anio]"
+                      name="Anio" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Mes]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Mes]"
+                      name="Mes" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[NombreMes]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[NombreMes]"
+                      name="NombreMes" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Dia]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Dia]"
+                      name="Dia" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Trimestre]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[Trimestre]"
+                      name="Trimestre" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dimension tiempos.Paths[Data Conversion Output]"
+              endId="Package\Dimension tiempos\Destino tiempos.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Dimension tiempos\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Dimension tiempos.Paths[OLE DB Source Output]"
+              endId="Package\Dimension tiempos\Data Conversion.Inputs[Data Conversion Input]"
+              name="OLE DB Source Output"
+              startId="Package\Dimension tiempos\Origen tiempos.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tarea Ejecutar SQL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{B7F50167-C7BD-4A06-9A8B-3ECC01871274}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tarea Ejecutar SQL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{24157000-F96E-4DE3-A7E5-4F7BC93E1D8E}"
+          SQLTask:SqlStatementSource="DELETE FROM dim_clientes;&#xA;DELETE FROM dim_colaboradores;&#xA;DELETE FROM dim_productos;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{C8655221-ED71-4047-BD05-5478F73CFE37}"
+      DTS:From="Package\Tarea Ejecutar SQL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Dimension clientes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{777F4403-6670-49D6-ABC1-05AEBC7871B7}"
+      DTS:From="Package\Dimension clientes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Dimension colaborador" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{21F3FF1E-BC3D-41E6-9108-994B41ADCA34}"
+      DTS:From="Package\Dimension colaborador"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 2"
+      DTS:To="Package\Dimension productos" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{9FDB708F-4D31-451E-BC59-54F705297138}"
+      DTS:From="Package\Dimension productos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 3"
+      DTS:To="Package\Dimension tiempos" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="167,42"
+          Id="Package\Dimension clientes"
+          TopLeft="232,202" />
+        <NodeLayout
+          Size="187,42"
+          Id="Package\Dimension colaborador"
+          TopLeft="491,204" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Dimension productos"
+          TopLeft="524,322" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Dimension tiempos"
+          TopLeft="251,321" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Tarea Ejecutar SQL"
+          TopLeft="171,117" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="256,159">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="59.5,43"
+              Start="0,0"
+              End="59.5,35.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.5"
+                    Point2="0,21.5"
+                    Point3="4,21.5" />
+                  <mssgle:LineSegment
+                    End="55.5,21.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="55.5,21.5"
+                    Point2="59.5,21.5"
+                    Point3="59.5,25.5" />
+                  <mssgle:LineSegment
+                    End="59.5,35.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="399,224">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="92,0"
+              Start="0,0"
+              End="84.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="84.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 2]"
+          TopLeft="584.5,246">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="28.5,76"
+              Start="0,0"
+              End="28.5,68.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34"
+                    Point2="0,38"
+                    Point3="4,38" />
+                  <mssgle:LineSegment
+                    End="24.5,38" />
+                  <mssgle:CubicBezierSegment
+                    Point1="24.5,38"
+                    Point2="28.5,38"
+                    Point3="28.5,42" />
+                  <mssgle:LineSegment
+                    End="28.5,68.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 3]"
+          TopLeft="524,342.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-105,0"
+              Start="0,0"
+              End="-97.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-97.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Dimension clientes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Dimension clientes\Destino Clientes"
+          TopLeft="282,315" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Dimension clientes\Origen Clientes"
+          TopLeft="138,105" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Dimension clientes\Data Conversion"
+          TopLeft="205,206" />
+        <EdgeLayout
+          Id="Package\Dimension clientes.Paths[OLE DB Source Output]"
+          TopLeft="213,147">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="70,59"
+              Start="0,0"
+              End="70,51.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.5"
+                    Point2="0,29.5"
+                    Point3="4,29.5" />
+                  <mssgle:LineSegment
+                    End="66,29.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="66,29.5"
+                    Point2="70,29.5"
+                    Point3="70,33.5" />
+                  <mssgle:LineSegment
+                    End="70,51.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dimension clientes.Paths[Data Conversion Output]"
+          TopLeft="283,248">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="76,67"
+              Start="0,0"
+              End="76,59.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.5"
+                    Point2="0,33.5"
+                    Point3="4,33.5" />
+                  <mssgle:LineSegment
+                    End="72,33.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="72,33.5"
+                    Point2="76,33.5"
+                    Point3="76,37.5" />
+                  <mssgle:LineSegment
+                    End="76,59.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dimension clientes\Destino Clientes">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dimension clientes\Origen Clientes">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Dimension colaborador">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="149,42"
+          Id="Package\Dimension colaborador\Origen Destino"
+          TopLeft="183,82" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Dimension colaborador\OLE DB Destination"
+          TopLeft="345,281" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Dimension colaborador\Data Conversion"
+          TopLeft="279,181" />
+        <EdgeLayout
+          Id="Package\Dimension colaborador.Paths[OLE DB Source Output]"
+          TopLeft="257.5,124">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="99.5,57"
+              Start="0,0"
+              End="99.5,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.5"
+                    Point2="0,28.5"
+                    Point3="4,28.5" />
+                  <mssgle:LineSegment
+                    End="95.5,28.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="95.5,28.5"
+                    Point2="99.5,28.5"
+                    Point3="99.5,32.5" />
+                  <mssgle:LineSegment
+                    End="99.5,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dimension colaborador.Paths[Data Conversion Output]"
+          TopLeft="357,223">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="73.5,58"
+              Start="0,0"
+              End="73.5,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="4,29" />
+                  <mssgle:LineSegment
+                    End="69.5,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="69.5,29"
+                    Point2="73.5,29"
+                    Point3="73.5,33" />
+                  <mssgle:LineSegment
+                    End="73.5,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dimension colaborador\Origen Destino">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dimension colaborador\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Dimension productos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Dimension productos\Destino productos"
+          TopLeft="368,282" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Dimension productos\Data Conversion"
+          TopLeft="225,198" />
+        <NodeLayout
+          Size="160,42"
+          Id="Package\Dimension productos\Origen productos"
+          TopLeft="136,101" />
+        <EdgeLayout
+          Id="Package\Dimension productos.Paths[Data Conversion Output]"
+          TopLeft="303,240">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="147,42"
+              Start="0,0"
+              End="147,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17"
+                    Point2="0,21"
+                    Point3="4,21" />
+                  <mssgle:LineSegment
+                    End="143,21" />
+                  <mssgle:CubicBezierSegment
+                    Point1="143,21"
+                    Point2="147,21"
+                    Point3="147,25" />
+                  <mssgle:LineSegment
+                    End="147,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dimension productos.Paths[OLE DB Source Output]"
+          TopLeft="216,143">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87,55"
+              Start="0,0"
+              End="87,47.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5"
+                    Point2="0,27.5"
+                    Point3="4,27.5" />
+                  <mssgle:LineSegment
+                    End="83,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="83,27.5"
+                    Point2="87,27.5"
+                    Point3="87,31.5" />
+                  <mssgle:LineSegment
+                    End="87,47.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dimension productos\Destino productos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dimension productos\Origen productos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Dimension tiempos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151,42"
+          Id="Package\Dimension tiempos\Origen tiempos"
+          TopLeft="209,76" />
+        <NodeLayout
+          Size="155,42"
+          Id="Package\Dimension tiempos\Destino tiempos"
+          TopLeft="404,257" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Dimension tiempos\Data Conversion"
+          TopLeft="308,173" />
+        <EdgeLayout
+          Id="Package\Dimension tiempos.Paths[OLE DB Source Output]"
+          TopLeft="284.5,118">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="101.5,55"
+              Start="0,0"
+              End="101.5,47.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5"
+                    Point2="0,27.5"
+                    Point3="4,27.5" />
+                  <mssgle:LineSegment
+                    End="97.5,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="97.5,27.5"
+                    Point2="101.5,27.5"
+                    Point3="101.5,31.5" />
+                  <mssgle:LineSegment
+                    End="101.5,47.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dimension tiempos.Paths[Data Conversion Output]"
+          TopLeft="386,215">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="95.5,42"
+              Start="0,0"
+              End="95.5,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17"
+                    Point2="0,21"
+                    Point3="4,21" />
+                  <mssgle:LineSegment
+                    End="91.5,21" />
+                  <mssgle:CubicBezierSegment
+                    Point1="91.5,21"
+                    Point2="95.5,21"
+                    Point3="95.5,25" />
+                  <mssgle:LineSegment
+                    End="95.5,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dimension tiempos\Origen tiempos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dimension tiempos\Destino tiempos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

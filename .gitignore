@@ -1,0 +1,10 @@
+# Archivos de usuario y configuraciones locales de SSIS / Visual Studio
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Carpetas temporales y ocultas de VS
+.vs/
+bin/
+obj/
